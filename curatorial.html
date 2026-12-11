@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curatorial - jodie dinapoli algarra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrapper">
+  <header id="header">
+    <a class="logo" href="index.html">Jodie DiNapoli Algarra</a>
+    <span class="tagline">art education · cultural mediation · curatorial practice</span>
+  </header>
+  <nav id="navigation"><ul>
+<li><a href="about.html">About</a></li>
+<li><a href="academic.html">Academic</a></li>
+<li><a href="curatorial.html" class=active>Curatorial</a></li>
+<li><a href="art-projects.html">Art Projects</a></li>
+<li><a href="art-education.html">Art Education</a></li>
+<li><a href="contact.html">Contact</a></li>
+  </ul></nav>
+  <div id="banner"><div id="inner-banner"></div></div>
+  <main id="content">
+<h1>Curatorial</h1>
+
+<div class="slideshow">
+  <div class="thumbs"><button class="thumb on" data-i="0" aria-label="Image 1"><img src="img/repensar-escola.jpg" alt=""></button>
+<button class="thumb" data-i="1" aria-label="Image 2"><img src="img/nature-is-back.jpg" alt=""></button>
+<button class="thumb" data-i="2" aria-label="Image 3"><img src="img/new-york-1.jpg" alt=""></button>
+<button class="thumb" data-i="3" aria-label="Image 4"><img src="img/new-york-2.jpg" alt=""></button>
+<button class="thumb" data-i="4" aria-label="Image 5"><img src="img/new-york-3.jpg" alt=""></button>
+<button class="thumb" data-i="5" aria-label="Image 6"><img src="img/new-york-4.jpg" alt=""></button></div>
+  <div class="stage">
+    <button class="ctl prev" aria-label="Previous">&#8249;</button>
+<figure class="slide on"><img src="img/repensar-escola.jpg" alt=""><figcaption><em>Repensar l'escola. Les Escoles d'Estiu del País Valencià</em>: touring exhibition, co-curated and designed (Castelló, València, Gandia, Elx), 2020&ndash;2021</figcaption></figure>
+<figure class="slide"><img src="img/nature-is-back.jpg" alt=""><figcaption><em>Nature is Back!</em>, curated at H Gallery, Paris, 2017. Work by Lina Puerta, <em>Galaxy 4</em>, 2015</figcaption></figure>
+<figure class="slide"><img src="img/new-york-1.jpg" alt=""><figcaption><em>ÑEW YORK. Latin American and Spanish Artists in New York</em>, co-curated, Art Museum of the Americas (OAS), Washington DC, 2012</figcaption></figure>
+<figure class="slide"><img src="img/new-york-2.jpg" alt=""><figcaption><em>ÑEW YORK</em>, Art Museum of the Americas, 2012: work from the exhibition</figcaption></figure>
+<figure class="slide"><img src="img/new-york-3.jpg" alt=""><figcaption><em>ÑEW YORK</em>, Art Museum of the Americas, 2012: work from the exhibition</figcaption></figure>
+<figure class="slide"><img src="img/new-york-4.jpg" alt=""><figcaption><em>ÑEW YORK</em>, Art Museum of the Americas, 2012: work from the exhibition</figcaption></figure>
+    <button class="ctl next" aria-label="Next">&#8250;</button>
+  </div>
+</div>
+<script>
+(function(){
+  var s=document.querySelectorAll('.slide'), t=document.querySelectorAll('.thumb'), i=0;
+  function go(n){ s[i].classList.remove('on'); t[i].classList.remove('on');
+    i=(n+s.length)%s.length; s[i].classList.add('on'); t[i].classList.add('on'); }
+  t.forEach(function(b){ b.onclick=function(){ go(+b.dataset.i); }; });
+  document.querySelector('.prev').onclick=function(){ go(i-1); };
+  document.querySelector('.next').onclick=function(){ go(i+1); };
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft')go(i-1); if(e.key==='ArrowRight')go(i+1); });
+})();
+</script>
+<h2>Curatorial Projects</h2>
+<ul class="cv">
+<li><em>Repensar l'escola. Les Escoles d'Estiu del País Valencià</em>: curator and designer (with M.ª Llanos Iborra and la f@ctoria). Touring to Castelló, València, Gandia and Elx, 2020&ndash;2021</li>
+<li><em>Nature is Back!</em>: Greta Alfaro, Nancy Friedemann-Sánchez, Dulce Pinzón, Lina Puerta, Ritual Inhabitual. H Gallery, Paris, 2017</li>
+<li><em>Vista: Contemporary Works by Latin American Artists</em>. UMUC, Maryland, 2012</li>
+<li><em>ÑEW YORK. Latin American and Spanish Artists in New York</em> (with E. Mendoza Chandas and P. Cano). Art Museum of the Americas, OAS, Washington DC, 2012</li>
+<li><em>Eléctrica IC-11</em>. Instituto Cervantes New York, 2011, with a parallel programme during The Armory Show</li>
+<li><em>About Face</em> (2011), <em>Watch This Space</em> (DUMBO Arts Festival, 2010), <em>Weaving In &amp; Out</em> (2010). No Longer Empty, New York</li>
+<li>Remy Toledo Gallery, New York, 2005&ndash;2006 (part of the gallery's curatorial team): <em>Guess Who's Coming to Dinner</em>, <em>Tolerance InTolerance</em>, <em>Leukos</em>, <em>The Enchanted Island</em>, and photographs by Svolik, Ickovic and Grill</li>
+</ul>
+
+  </main>
+  <footer id="footer">&copy; 2026 Jodie DiNapoli Algarra</footer>
+</div>
+</body>
+</html>

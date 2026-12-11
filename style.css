@@ -1,0 +1,110 @@
+/* VOICE   occasion, quiet: an art educator's portfolio, read by hiring committees and curators
+   IDEA    an exhibition catalogue: white gallery wall, condensed grotesk titling, serif essay text, one printed colour
+   PICTURE the work photographs on the Creative page, framed like catalogue plates
+   COLOUR  the reference site's palette: white ground, grey text #555, black nav, olive green #5a6e1f as the highlight, light greys #ddd / #f1f1f1
+   TYPE    Archivo condensed 800 for titles and nav + Newsreader for text
+   LAYOUT  unchanged from the reference: name, nav, a colour band, centred content column; stacks under 700px */
+
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#161718);
+  --ink:light-dark(#555555,#d4d4d4);
+  --strong:light-dark(#000000,#f2f2f2);
+  --soft:light-dark(#767676,#9a9a9a);
+  --rule:light-dark(#dddddd,#333436);
+  --tint:light-dark(#f1f1f1,#1f2022);
+  --mark:light-dark(#bbbbbb,#555555);
+  --accent:light-dark(#5a6e1f,#b3c66a);
+  --on-accent:light-dark(#ffffff,#0b0c0d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+em{font-style:italic}
+
+#wrapper{max-width:1000px;margin:0 auto;padding:0 max(16px,3vw)}
+
+#header{padding:40px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+#header .logo{font:800 clamp(28px,4.4vw,44px)/1.02 "Archivo",Arial,sans-serif;font-stretch:75%;letter-spacing:0;color:var(--ink);text-decoration:none}
+#header .logo:hover{color:var(--accent)}
+#header .tagline{font-size:15px;font-style:italic;color:var(--soft)}
+
+#navigation{border-top:5px solid var(--rule);border-bottom:1px solid var(--rule)}
+#navigation ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 24px;padding:8px 0}
+#navigation a{font:700 15px/1.4 "Archivo",Arial,sans-serif;font-stretch:87%;color:var(--strong);text-decoration:none;display:block;padding:4px 0;border-bottom:3px solid transparent}
+#navigation a:hover{color:var(--accent)}
+#navigation a.active{border-bottom-color:var(--accent)}
+
+#banner{margin-top:14px;border:3px solid var(--tint);padding:1px}
+#inner-banner{height:18px;background:var(--rule)}
+
+#content{margin-top:18px;padding:18px 0 56px;min-height:560px}
+h1{font:800 clamp(34px,5vw,52px)/1.05 "Archivo",Arial,sans-serif;font-stretch:75%;letter-spacing:-.02em;color:var(--ink);padding:.2em 0 .5em}
+h2{font:700 21px/1.2 "Archivo",Arial,sans-serif;font-stretch:87%;color:var(--ink);padding:1.6em 0 .45em;border-bottom:1px solid var(--rule);margin-bottom:.6em}
+p{padding:.45em 0;max-width:68ch}
+
+ul.cv{list-style:none;max-width:78ch}
+ul.cv li{padding:.4em 0 .4em 1.3em;position:relative}
+ul.cv li::before{content:"";position:absolute;left:0;top:.95em;width:.55em;height:.55em;background:var(--mark)}
+
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}
+.about .portrait{width:100%;display:block;border:1px solid var(--rule);padding:3px}
+
+/* Creative: slideshow, thumbnails on top, captions below */
+.slideshow{margin:6px 0 24px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.thumb{border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;padding:0 0 3px;opacity:.55}
+.thumb img{width:76px;height:56px;object-fit:cover;display:block}
+.thumb.on,.thumb:hover,.thumb:focus-visible{opacity:1;border-bottom-color:var(--accent)}
+.stage{position:relative;background:var(--tint)}
+.slide{display:none;animation:fade .5s}
+.slide.on{display:block}
+.slide img{max-height:580px;display:block;margin:0 auto}
+.slide figcaption{background:var(--bg);border-top:1px solid var(--rule);padding:12px 0;font-size:15px;color:var(--soft)}
+.slide figcaption em{color:var(--ink)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+.ctl{position:absolute;top:40%;width:44px;height:44px;font:28px/1 "Archivo",sans-serif;border:none;background:var(--accent);color:var(--on-accent);cursor:pointer;z-index:2}
+.ctl:hover{background:var(--ink);color:var(--bg)}
+.prev{left:0}
+.next{right:0}
+
+form.contact{display:grid;gap:14px;max-width:480px}
+form.contact label{display:grid;gap:4px;font:600 15px "Archivo",sans-serif}
+form.contact input,form.contact textarea{font:16px "Newsreader",Georgia,serif;padding:8px 10px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
+form.contact input:focus,form.contact textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+form.contact button{justify-self:start;font:700 15px "Archivo",sans-serif;padding:10px 22px;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer}
+form.contact button:hover{background:var(--ink);color:var(--bg)}
+
+#footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px;padding:14px 0 34px}
+
+@media (max-width:700px){
+  .about{grid-template-columns:minmax(0,1fr)}
+  .about .portrait{max-width:360px}
+  #header{padding:26px 0 14px}
+  #navigation ul{gap:0 16px}
+}
+
+/* Landing page (proposal) */
+body.landing{background:var(--bg)}
+.hero-text{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 32px;padding:clamp(24px,4vw,48px) max(16px,5vw) 18px;border-bottom:5px solid var(--rule)}
+.hero-name{font:800 clamp(40px,7vw,88px)/.98 "Archivo",Arial,sans-serif;font-stretch:75%;letter-spacing:-.025em;color:var(--ink)}
+.hero-line{font:italic 400 clamp(17px,1.8vw,21px)/1.35 "Newsreader",Georgia,serif;color:var(--soft);max-width:28ch;padding:0 0 6px}
+.hero{position:relative;overflow:hidden;background:#c9b48a}
+.hero-media{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#c9b48a}
+.hero-enter{position:absolute;right:max(16px,5vw);bottom:clamp(16px,3vw,32px);font:700 17px "Archivo",sans-serif;background:var(--accent);color:var(--on-accent);padding:12px 22px;text-decoration:none}
+.hero-enter:hover{background:var(--ink);color:var(--bg)}
+.doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rule)}
+.door{display:grid;gap:6px;align-content:start;padding:22px max(16px,1.6vw) 28px;text-decoration:none;color:var(--ink);border-right:1px solid var(--rule)}
+.door:last-child{border-right:0}
+.door-t{font:800 clamp(22px,2.2vw,28px)/1.05 "Archivo",sans-serif;font-stretch:80%;letter-spacing:-.01em}
+.door-d{font-size:15px;line-height:1.4;color:var(--soft)}
+.door:hover{background:var(--tint)}
+.door:hover .door-t{color:var(--accent)}
+.landing-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px max(16px,5vw) 30px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+@media (max-width:900px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{border-bottom:1px solid var(--rule)}.door:nth-child(2n){border-right:0}}
+@media (max-width:520px){.doors{grid-template-columns:minmax(0,1fr)}.door{border-right:0}.hero-media{height:62svh;aspect-ratio:auto;object-position:50% 60%}}

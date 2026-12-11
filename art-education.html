@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>art education - jodie dinapoli algarra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrapper">
+  <header id="header">
+    <a class="logo" href="index.html">Jodie DiNapoli Algarra</a>
+    <span class="tagline">art education · cultural mediation · curatorial practice</span>
+  </header>
+  <nav id="navigation"><ul>
+<li><a href="about.html">About</a></li>
+<li><a href="academic.html">Academic</a></li>
+<li><a href="curatorial.html">Curatorial</a></li>
+<li><a href="art-projects.html">Art Projects</a></li>
+<li><a href="art-education.html" class=active>Art Education</a></li>
+<li><a href="contact.html">Contact</a></li>
+  </ul></nav>
+  <div id="banner"><div id="inner-banner"></div></div>
+  <main id="content">
+<h1>Art Education</h1>
+
+<div class="slideshow">
+  <div class="thumbs"><button class="thumb on" data-i="0" aria-label="Image 1"><img src="img/fotosensibles.jpg" alt=""></button>
+<button class="thumb" data-i="1" aria-label="Image 2"><img src="img/creixem-al-carme.jpg" alt=""></button>
+<button class="thumb" data-i="2" aria-label="Image 3"><img src="img/no-longer-empty.jpg" alt=""></button>
+<button class="thumb" data-i="3" aria-label="Image 4"><img src="img/seminario-murcia.jpg" alt=""></button></div>
+  <div class="stage">
+    <button class="ctl prev" aria-label="Previous">&#8249;</button>
+<figure class="slide on"><img src="img/fotosensibles.jpg" alt=""><figcaption><em>FotoSENSIBLES</em>: art and school project, Consorci de Museus, 2021</figcaption></figure>
+<figure class="slide"><img src="img/creixem-al-carme.jpg" alt=""><figcaption><em>Creixem al Carme</em>: art and cultural mediation project, Centre del Carme Cultura Contemporània, 2018</figcaption></figure>
+<figure class="slide"><img src="img/no-longer-empty.jpg" alt=""><figcaption>Presenting <em>No Longer Empty</em>'s education programmes, Museo Thyssen-Bornemisza, Madrid, 2012</figcaption></figure>
+<figure class="slide"><img src="img/seminario-murcia.jpg" alt=""><figcaption>III International Seminar on Education and Museums, University of Murcia, 2018</figcaption></figure>
+    <button class="ctl next" aria-label="Next">&#8250;</button>
+  </div>
+</div>
+<script>
+(function(){
+  var s=document.querySelectorAll('.slide'), t=document.querySelectorAll('.thumb'), i=0;
+  function go(n){ s[i].classList.remove('on'); t[i].classList.remove('on');
+    i=(n+s.length)%s.length; s[i].classList.add('on'); t[i].classList.add('on'); }
+  t.forEach(function(b){ b.onclick=function(){ go(+b.dataset.i); }; });
+  document.querySelector('.prev').onclick=function(){ go(i-1); };
+  document.querySelector('.next').onclick=function(){ go(i+1); };
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft')go(i-1); if(e.key==='ArrowRight')go(i+1); });
+})();
+</script>
+<h2>Art-Education &amp; Mediation Projects</h2>
+<ul class="cv">
+<li><em>Creixem al Carme</em>: art and cultural mediation project, Centre del Carme, 2018 (Cercles Award, 2018)</li>
+<li><em>Dràkodes i Drodàecks</em>: art and education proposal, Centre del Carme, 2018&ndash;2019</li>
+<li><em>Inflexiones</em> (with E. Matallín): Espai Jove de Vila-real, Cercles programme, 2019</li>
+<li>Mediator at the PLANEA pilot centre, CEIP Santa Teresa, 2020</li>
+<li><em>FotoSENSIBLES</em> and <em>Educació pel futur</em>: teaching materials, Consorci de Museus, 2021</li>
+<li>No Longer Empty, New York: education initiatives and teen programmes, 2010&ndash;2015</li>
+</ul>
+<h2>Awards</h2>
+<ul class="cv">
+<li>Altaveu Award, Consorci de Museus, 2017</li>
+<li>Cercles Award, Consorci de Museus, 2018</li>
+</ul>
+
+  </main>
+  <footer id="footer">&copy; 2026 Jodie DiNapoli Algarra</footer>
+</div>
+</body>
+</html>
